@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block head %}
+    <title>Display CSV Data - {{ filename }}</title>
+{% endblock %}
+
+{% block body %}
+    <h1>CSV Data: {{ filename }}</h1>
+
+    {% if data %}
+        <table>
+            <thead>
+                <tr>
+                    {% for heading in data[0] %}
+                        <th>{{ heading }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data[1:] %}
+                    <tr>
+                        {% for cell in row %}
+                            <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No data to display.</p>
+    {% endif %}
+
+    <p>
+        <a href="{{ url_for('download_log', filename=filename) }}">Download CSV</a> 
+
+        <a href="{{ url_for('graphs_and_plots', filename=filename) }}">View Graphs & Plots</a>
+|
+        <a href="{{ url_for('logUpload') }}">Upload Another File</a>
+    </p>
+{% endblock %}
